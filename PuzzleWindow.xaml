@@ -1,0 +1,75 @@
+﻿<Window x:Class="Pentomino_Puzzler_Final_Project.PuzzleWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Pentomino Puzzle - 6 x 10 Tray"
+        Width="1200" Height="800"
+        MinWidth="1200" MinHeight="800"
+        WindowStartupLocation="CenterScreen"
+        PreviewKeyDown="Window_KeyDown"
+        Loaded="Window_Loaded">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <!-- Board area -->
+            <ColumnDefinition Width="4*"/>
+            <!-- Pieces / controls -->
+            <ColumnDefinition Width="3*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Main tray / board -->
+        <Canvas x:Name="BoardCanvas"
+                Grid.Row="0"
+                Grid.Column="0"
+                Margin="10"
+                Background="DarkGray"
+                Focusable="True"
+                MouseLeftButtonDown="BoardCanvas_MouseLeftButtonDown"
+                MouseMove="BoardCanvas_MouseMove"
+                MouseLeave="BoardCanvas_MouseLeave" />
+
+        <!-- Right-hand panel: buttons + piece list -->
+        <DockPanel Grid.Row="0" Grid.Column="1" Margin="10">
+            <StackPanel DockPanel.Dock="Top"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Center"
+                        Margin="0,0,0,10">
+                <Button Content="Hint" Width="100" Margin="5" Click="btnHint_Click"/>
+                <Button Content="Solutions" Width="100" Margin="5" Click="btnSolutions_Click"/>
+                <Button Content="Reset" Width="100" Margin="5" Click="btnReset_Click"/>
+                <Button Content="Exit to Menu" Width="120" Margin="5" Click="btnExitToMenu_Click"/>
+            </StackPanel>
+
+            <Border BorderBrush="Gray" BorderThickness="1" Padding="10">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel x:Name="PiecePanel"
+                                Orientation="Vertical"
+                                Margin="10"
+                                HorizontalAlignment="Center">
+                        <!-- Piece buttons created in code-behind -->
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </DockPanel>
+
+        <!-- Status / instructions -->
+        <TextBlock Grid.Row="1"
+                   Grid.Column="0"
+                   Margin="10"
+                   FontSize="16"
+                   Text="Select a piece on the right. Click on the tray to place/move it. Use arrow keys to move, R to rotate, F to flip."
+                   TextWrapping="Wrap"/>
+
+        <TextBlock x:Name="txtBestTime"
+                   Grid.Row="1"
+                   Grid.Column="1"
+                   Margin="10"
+                   FontSize="16"
+                   HorizontalAlignment="Right"
+                   Text="Best time: --"/>
+    </Grid>
+</Window>
+

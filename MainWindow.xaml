@@ -1,0 +1,69 @@
+﻿<Window x:Class="Pentomino_Puzzler_Final_Project.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Pentomino Puzzle - Main Menu"
+        Width="900" Height="600"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Pentomino Puzzle (6 x 10 Tray)"
+                   FontSize="32"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"
+                   Margin="0,0,0,20"/>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <TextBlock FontSize="18" TextWrapping="Wrap">
+                A pentomino puzzle is a tiling puzzle using 12 unique shapes,
+                each made of exactly five connected squares (pentominoes).
+                Together, they cover 60 squares in total.
+
+                In the classic 6 x 10 tray puzzle, your objective is:
+
+                • Use all 12 pentomino pieces once.&#10;
+                • Arrange them to exactly fill a 6 x 10 rectangle.&#10;
+                • Pieces must not overlap.&#10;
+                • No part of any piece can extend outside the tray.&#10;
+
+                In this digital version:
+
+                • Select a piece from the right panel.&#10;
+                • Click on the 6 x 10 tray to place or move that piece.&#10;
+                • Press 'R' to rotate the selected piece (clockwise).&#10;
+                • Press 'F' to flip (mirror) the selected piece.&#10;
+                • All pieces snap to the square grid, just like a real wooden set.&#10;
+                • When all 60 squares are filled with no overlaps, you win!&#10;
+
+                If you get stuck, you can:
+
+                • Click "Hint" in the puzzle window to see a mnemonic for one known solution:&#10;
+                  "Big, little, men, found, tied, up, cross, mountain,
+                   zebras, with seven crooked, stripes."&#10;
+                • Click "Solutions" to view example 6 x 10 solution layouts.
+            </TextBlock>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    Margin="0,20,0,0"
+                    Height="Auto">
+            <Button x:Name="btnStart"
+                    Content="Start Puzzle"
+                    Width="150" Height="40"
+                    Margin="10"
+                    Click="btnStart_Click"/>
+            <Button x:Name="btnExit"
+                    Content="Exit"
+                    Width="150" Height="40"
+                    Margin="10"
+                    Click="btnExit_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

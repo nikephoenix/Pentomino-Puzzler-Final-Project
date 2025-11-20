@@ -1,0 +1,36 @@
+﻿<Window x:Class="Pentomino_Puzzler_Final_Project.SolutionsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Example 6 x 10 Solutions"
+        Width="900" Height="700"
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Example 6 x 10 solution layouts (5 examples)."
+                   FontSize="18"
+                   Margin="0,0,0,10"
+                   TextWrapping="Wrap"/>
+
+        <TabControl Grid.Row="1" x:Name="tabSolutions">
+            <TabItem Header="Solution 1">
+                <Canvas x:Name="canvasSol1" Background="White" />
+            </TabItem>
+            <TabItem Header="Solution 2">
+                <Canvas x:Name="canvasSol2" Background="White" />
+            </TabItem>
+            <TabItem Header="Solution 3">
+                <Canvas x:Name="canvasSol3" Background="White" />
+            </TabItem>
+            <TabItem Header="Solution 4">
+                <Canvas x:Name="canvasSol4" Background="White" />
+            </TabItem>
+            <TabItem Header="Solution 5">
+                <Canvas x:Name="canvasSol5" Background="White" />
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
